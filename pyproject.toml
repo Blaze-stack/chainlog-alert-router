@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chainlog-alert-router"
+version = "0.1.0"
+description = "Rule engine that polls Chainlog/Search/Status endpoints and routes deduped alerts."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Chainlog Alert Router" }]
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6.0"]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+chainlog-alert-router = "chainlog_alert_router.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["chainlog_alert_router*"]

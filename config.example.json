@@ -1,0 +1,70 @@
+{
+  "settings": {
+    "interval_seconds": 60,
+    "timeout_seconds": 10,
+    "state_file": ".chainlog-alert-router-state.json",
+    "dedup_ttl_seconds": 3600,
+    "max_alerts_per_run": 10
+  },
+  "sources": [
+    {
+      "name": "chainlog",
+      "type": "chainlog",
+      "url": "https://chainlog.example.com/events"
+    },
+    {
+      "name": "public-status",
+      "type": "status",
+      "url": "https://status.example.com/api/status"
+    }
+  ],
+  "rules": [
+    {
+      "name": "errors-from-chainlog",
+      "match": {
+        "kind": "chainlog",
+        "severity_at_least": "error"
+      }
+    },
+    {
+      "name": "deploy-message",
+      "match": {
+        "message_contains": "deploy failed"
+      }
+    },
+    {
+      "name": "monitor-down",
+      "match": {
+        "monitor_down": true
+      }
+    },
+    {
+      "name": "edgepower-job-failed",
+      "match": {
+        "failed_edgepower_job": true
+      }
+    },
+    {
+      "name": "specific-kind",
+      "match": {
+        "equals": {
+          "kind": "search.error"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "type": "console"
+    },
+    {
+      "type": "discord",
+      "webhook_url": "https://discord.com/api/webhooks/REDACTED/REDACTED"
+    },
+    {
+      "type": "chainlog",
+      "url": "https://chainlog.example.com/events",
+      "token": "REDACTED"
+    }
+  ]
+}
